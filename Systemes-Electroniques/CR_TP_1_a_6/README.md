@@ -206,6 +206,10 @@ La surtension mesurée correspond à la surtension théorique.
 
 ## 3) Filtre passe-bande
 
+**Montage**
+
+![Montage](TP1_montage_FPB.jpeg)
+
 $$H(p) = \frac{-R C_1 p}{R^2 C_1 C_5 p^2 + 3 p R C_1 + 1}$$
 
 ### Déterminons $C_5$ lorsque $C_1 = C_2 = C = 100\text{ nF}$ et $R_3 = R_4 = R = 4,7\text{ k}\Omega$ :
@@ -752,7 +756,12 @@ $$
 ### Partie 1 : Filtre passe bas de Tchébyscheff
 - Réponse en fréquence du filtre (gain et phase)
 
+Montage
+
+![Montage](TP2_montage_FPBas.jpeg)
+
 ### 1) Filtre passe-bas de Tchébychev
+
 
 | Grandeur | 50 Hz | 100 Hz | 146 Hz | 170 Hz | 300 Hz |
 |:---|---:|---:|---:|---:|---:|
@@ -809,6 +818,745 @@ A 2000 Hz : $G=\frac{5.08}{5.2} = \boxed{0,9769}$
 ![Filtre passe-bas de Tchébychev](TP2_Filtre_passe_haut_Butterworth.png)
 
 
+# TP 3 — Oscillateurs et générateurs de signaux
+
+ 
+
+## Sommaire
+
+ 
+
+1. [Préparation](#préparation)
+
+2. [Manipulation](#manipulation)
+
+   - [1) Générateur de fonction carré-triangle](#1-générateur-de-fonction-carré-triangle)
+
+   - [2) Astable à comparateur négatif](#2-astable-à-comparateur-négatif)
+
+   - [3) Oscillateur à réseau déphaseur](#3-oscillateur-à-réseau-déphaseur)
+
+   - [4) Oscillateur à pont de Wien](#4-oscillateur-à-pont-de-wien)
+
+3. [Annexe : captures d'oscilloscope](#annexe--captures-doscilloscope)
+
+4. [Points à vérifier](#points-à-vérifier)
+
+ 
+
+---
+
+ 
+
+# Préparation
+
+ 
+
+## 1) Comparateur à hystérésis (Trigger)
+
+ 
+
+### a) Seuils de basculement
+
+ 
+
+Loi des nœuds sur l'entrée du comparateur :
+
+ 
+
+$$\frac{V_+ - V_e}{R_1} + \frac{V_+ - V_s}{R_2} = 0 \quad\Rightarrow\quad V_e = -\frac{R_1}{R_2}\,V_s$$
+
+ 
+
+- Si $V_s = -V_{sat}$ : $\;V_b = \dfrac{R_1}{R_2}\,V_{sat}$
+
+- Si $V_s = +V_{sat}$ : $\;V_a = -\dfrac{R_1}{R_2}\,V_{sat}$
+
+ 
+
+Application numérique : $V_a = -0{,}27\,V_{sat}$ ; $V_b = 0{,}27\,V_{sat}$
+
+ 
+
+### b) Fréquence d'oscillation
+
+ 
+
+$$\Delta V = 0{,}54\,V_{sat} \qquad i = C\frac{dV}{dt} = \frac{V_{sat}}{R}$$
+
+ 
+
+$$\Delta t = \frac{RC\,\Delta V}{V_{sat}} \quad\text{donc}\quad T = 2\Delta t = 2 \times 0{,}54 \times 1\cdot10^{3} \times 100\cdot10^{-9} = 108\ \mu s$$
+
+ 
+
+$$f = \frac{1}{T} \approx 9259\ \text{Hz}$$
+
+ 
+
+## 2) Astable à comparateur négatif
+
+ 
+
+Pont diviseur : $V_+ = \dfrac{R_1}{R_1+R_2}\,V_s$ avec $V_+ = V_e$ et $V_s = \pm V_{sat}$.
+
+ 
+
+### a) Seuils
+
+ 
+
+$$V_a = \frac{R_1}{R_1+R_2}\,V_{sat} = 0{,}3197\,V_{sat} \qquad ; \qquad V_b = \frac{-R_1}{R_1+R_2}\,V_{sat} = -0{,}3197\,V_{sat}$$
+
+ 
+
+### b) Fréquence
+
+ 
+
+$\tau = RC$. Loi de charge du condensateur :
+
+ 
+
+$$V_c(t) = V_{sat} + \left(V_c(0) - V_{sat}\right)e^{-t/RC}$$
+
+ 
+
+Avec $V_c(t) = V_b$ et $V_c(0) = V_a$ :
+
+ 
+
+$$\frac{V_{sat} - V_b}{V_{sat} - V_a} = e^{-t/RC} \quad\Rightarrow\quad t = \tau \ln(0{,}516)$$
+
+ 
+
+$$T = 2t = 623{,}2\ \mu s \quad\Rightarrow\quad f \approx 1{,}6\ \text{kHz}$$
+
+ 
+
+## 3) Oscillateur à réseau déphaseur — fonction de transfert $B(p)$
+
+ 
+
+On cherche $B(p) = \dfrac{V_s(p)}{V_e(p)}$ avec $x = RCp$.
+
+ 
+
+Courants dans le réseau :
+
+ 
+
+$$i_1 = \frac{V_e - V_1}{R},\quad i_2 = \frac{V_1 - V_2}{R},\quad i_3 = \frac{V_2 - V_s}{R}$$
+
+ 
+
+$$i_{C1} = Cp\,V_1,\quad i_{C2} = Cp\,V_2,\quad i_{C3} = Cp\,V_s$$
+
+ 
+
+**a)** $i_3 = i_{C3}$ :
+
+ 
+
+$$V_2 - V_s = RCp\,V_s \quad\Rightarrow\quad V_2 = V_s\,(1+x)$$
+
+ 
+
+**b)** $i_2 = i_3 + i_{C2}$ :
+
+ 
+
+$$\frac{V_1 - V_2}{R} = \frac{V_2 - V_s}{R} + Cp\,V_2 \quad\Rightarrow\quad V_1 = (2+x)\,V_2 - V_s = V_s\,(1 + 3x + x^2)$$
+
+ 
+
+**c)** $i_1 = i_2 + i_{C1}$ :
+
+ 
+
+$$\frac{V_e - V_1}{R} = \frac{V_1 - V_2}{R} + Cp\,V_1$$
+
+ 
+
+$$V_e = 2V_1 - V_2 + xV_1 = (2+x)\,V_1 - V_2$$
+
+ 
+
+$$V_e = (2+x)(1+3x+x^2)\,V_s - V_s(1+x) = (1 + 6x + 5x^2 + x^3)\,V_s$$
+
+ 
+
+Donc :
+
+ 
+
+$$\boxed{B(p) = \frac{1}{1 + 6RCp + 5(RCp)^2 + (RCp)^3}}$$
+
+ 
+
+### Condition d'oscillation
+
+ 
+
+Avec $x = RCp = jRC\omega = ju$ ($u = RC\omega$) :
+
+ 
+
+$$\frac{1}{B} = 1 + 6ju - 5u^2 - ju^3 = 1 - 5u^2 + j\,(6u - u^3)$$
+
+ 
+
+La partie imaginaire doit être nulle : $u\,(6 - u^2) = 0$
+
+ 
+
+- soit $u = 0$ : aucune oscillation ;
+
+- soit $u = \sqrt{6}$.
+
+ 
+
+$$u = RC\omega = \sqrt{6} \quad\Rightarrow\quad \omega = \frac{\sqrt{6}}{RC}$$
+
+ 
+
+$$f_{osc} = \frac{\sqrt{6}}{2\pi RC} = 3898\ \text{Hz} \approx 3{,}9\ \text{kHz}$$
+
+ 
+
+Pour $u^2 = 6$ : $\;\dfrac{1}{B} = 1 - 5\times 6 = -29$, donc $A = -29$.
+
+ 
+
+Condition d'entretien des oscillations (critère de Barkhausen) : $A \cdot B(j\omega) = 1$, soit $A = \dfrac{1}{B(j\omega)}$.
+
+ 
+
+## 4) Oscillateur à pont de Wien
+
+ 
+
+Impédances :
+
+ 
+
+$$Z_1 = R + \frac{1}{Cp} = \frac{RCp + 1}{Cp} \qquad Z_2 = R \,/\!/\, C = \frac{R}{1 + RCp} \qquad x = RCp$$
+
+ 
+
+Pont diviseur : $V_e = V_+ = \dfrac{Z_2}{Z_2 + Z_1}\,V_s$
+
+ 
+
+$$B = \frac{V_e}{V_s} = \frac{Z_2}{Z_1+Z_2} = \frac{RCp}{RCp + (RCp+1)^2}$$
+
+ 
+
+Dénominateur : $1 + 3RCp + (RCp)^2$
+
+ 
+
+Amplificateur non inverseur : $V_e = \dfrac{R_1}{R_1+R_2}\,V_s$, donc
+
+ 
+
+$$A = \frac{V_s}{V_e} = \frac{R_1 + R_2}{R_1}$$
+
+ 
+
+Condition d'oscillation $A = \dfrac{1}{B}$ :
+
+ 
+
+$$\frac{1 + 3x + x^2}{x} = 3 + x + \frac{1}{x}$$
+
+ 
+
+Avec $p \to j\omega$ et $u = RC\omega$ :
+
+ 
+
+$$A = 3 + j\left(u - \frac{1}{u}\right)$$
+
+ 
+
+La partie imaginaire est nulle pour $u^2 = 1$, soit $u = 1$ ($u = -1$ impossible car $RC\omega > 0$).
+
+ 
+
+$$RC\omega = 1 \quad\Rightarrow\quad f_{osc} = \frac{1}{2\pi RC} = 1{,}59\ \text{kHz}$$
+
+ 
+
+---
+
+ 
+
+# Manipulation
+
+ 
+
+## 1) Générateur de fonction carré-triangle
+
+ 
+
+**1-1.** Réglages du générateur : $f = 100$ Hz, amplitude $20$ V.
+
+ 
+
+Caractéristique $V_s = f(V_e)$ du comparateur à hystérésis (ajout photo hystérésis) :
+
+ 
+
+| Grandeur | Valeur |
+
+|---|---|
+
+| $+V_{sat}$ | $13{,}6$ V |
+
+| $-V_{sat}$ | $-13{,}80$ V |
+
+| Seuil $V_A$ (basculement haut → bas) | $-8{,}6$ V |
+
+| Seuil $V_B$ (basculement bas → haut) | $7{,}4$ V |
+
+ 
+
+**1-2.** $R = 1\ \text{k}\Omega$, $C = 100\ \text{nF}$
+
+- Fréquence mesurée : $f_{osc} = 8{,}47$ kHz
+
+ 
+
+**Slew rate (SR)** : un signal carré en entrée donne en sortie un front de pente finie (trapèze). On mesure la pente sur le front :
+
+ 
+
+$$SR = \frac{\Delta V_{s2}}{\Delta t} = \frac{22{,}8}{1{,}8} = 12{,}6\ \text{V/µs}$$
+
+ 
+
+$$SR_{théorique} = 13\ \text{V/µs}$$
+
+ 
+
+Les résultats sont similaires.
+
+(ajout photo n1)
+
+![Forme d'onde](TP3_scop.jpeg)
+
+ 
+
+*Capture : voie 1 (jaune) $V_{pp} = 21{,}2$ V, voie 2 (bleu) $V_{pp} = 22{,}0$ V. Curseurs A : 330 µs / 8,000 V et B : 680 µs / −10,50 V.*
+
+ 
+
+## 2) Astable à comparateur négatif
+
+ 
+
+**2-1.** Caractéristique $V_s = f(V_e)$(ajout image hystérésis inverse) :
+
+| Grandeur | Valeur |
+| :--- | :--- |
+| $\pm V_{sat}$ | $\pm 14{,}6\text{ V}$ |
+| Seuils de basculement | $-9{,}2\text{ V}$ et $+9{,}2\text{ V}$ |
+
+**2-2.** $R = 4{,}7\ \text{k}\Omega$, $C = 100\ \text{nF}$
+
+ 
+
+- Fréquence mesurée : $f_{osc} = 1{,}63$ kHz
+
+- Formes d'onde $V_s(t)$ et $V_e(t)$ (photo n2)
+
+## 3) Oscillateur à réseau déphaseur
+
+**3-1.** Relevé de la réponse du réseau déphaseur (filtre) :
+
+| $f$ | 100 Hz | 1 kHz | 2 kHz | 3 kHz | 4 kHz | 5 kHz | 6 kHz | 9 kHz |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $V_{pp}$ $V_e$ (V) | 10,3 | 10,2 | 10 | 10 | 10 | 10 | 10 | 10 |
+| $V_{pp}$ $V_s$ | 4,88 V | 1,45 V | 604 mV | 314 mV | 188 mV | 116 mV | 82 mV | 35 mV |
+| Phase (°) | -23,4 | -104 | -140 | -166 | -180 | -190 | -200 | -220 |
+ 
+C'est un **passe-bas du 3ᵉ ordre**.
+
+**3-2.** Schéma : amplificateur inverseur ($R_1$, $R_2$) bouclé sur le réseau déphaseur $B(p)$.
+
+Avec $i_R = \dfrac{V_a - V_b}{R}$ et $i_C = pCV$, et $x = pCR$, lois des nœuds :
+
+1. Nœud $V_1$ : $\dfrac{V_1 - V_e}{R} + \dfrac{V_1 - V_2}{R} + pCV_1 = 0$, soit $V_1(2 + RCp) - V_2 = V_e$
+
+2. Nœud $V_2$ : $\dfrac{V_2 - V_1}{R} + \dfrac{V_2 - V_s}{R} + pCV_2 = 0$, soit $V_2(2 + pCR) - V_1 - V_s = 0$
+
+3. Nœud $V_s$ : $\dfrac{V_s - V_2}{R} + pCV_s = 0$, soit $V_s(pCR + 1) - V_2 = 0$
+
+ 
+
+D'où :
+
+ 
+
+$$V_2 = (1+x)\,V_s \qquad V_1 = V_2(2+x) - V_s = V_s(1+x)(2+x) - V_s = (x^2 + 3x + 1)\,V_s$$
+
+ 
+
+$$V_e = V_1(2+x) - V_2 = (x^3 + 5x^2 + 6x + 1)\,V_s \quad\Rightarrow\quad B(p) = \frac{1}{x^3 + 5x^2 + 6x + 1}$$
+
+ 
+
+Avec $p = j\omega$ :
+
+ 
+
+$$B(j\omega) = \frac{1}{1 - 5(\omega RC)^2 + j\,(6\omega RC - (\omega RC)^3)}$$
+
+ 
+
+Condition de phase nulle : $6\,\omega RC - (\omega RC)^3 = 0$
+
+ 
+
+$$\omega_{osc} = \frac{\sqrt{6}}{RC} \quad\Rightarrow\quad \boxed{f_{osc} = \frac{\sqrt{6}}{2\pi RC} \approx 3{,}9\ \text{kHz}}$$
+
+ 
+
+**Valeur obtenue expérimentalement : $f_{osc} = 3{,}8$ kHz**
+
+ 
+
+## 4) Oscillateur à pont de Wien
+
+ 
+
+**4-1.** $f_{osc} = 794$ Hz ; amplitude de $V_s(t)$ : $25{,}2$ V
+
+ 
+
+**4-2.** Gain mesuré :
+
+(photo n3)
+
+$$\text{gain} = \frac{12{,}8}{57{,}6} = 0{,}22$$
+
+ 
+
+![Signaux sinusoïdaux sur les deux voies](TP3_sinus.jpeg)
+
+ 
+
+*Capture : voie 1 (jaune) $V_{pp} = 20{,}8$ V, voie 2 (bleu) $V_{pp} = 15{,}8$ V. Mesure de phase affichée par l'oscilloscope : 90,00° et 84,78°.*
+
+ 
+
+**Observation :** quand le gain $k$ augmente, le signal perd son aspect sinusoïdal : l'amplificateur sature et la sortie devient un signal carré.
+
+![Gain du Spectre](TP3_spectre.png)
+
+# TP 4 — Boucle à verrouillage de phase (PLL 4046)
+
+ 
+
+## Sommaire
+
+ 
+
+1. [Préparation](#préparation)
+
+2. [Manipulation](#manipulation)
+
+   - [1) Caractéristique du VCO](#1-caractéristique-du-vco)
+
+   - [2) Étude statique](#2-étude-statique)
+
+   - [3) Caractéristique du comparateur de phase](#3-caractéristique-du-comparateur-de-phase)
+
+   - [4) Comparateur de phase 2](#4-comparateur-de-phase-2)
+
+ 
+
+---
+
+ 
+
+# Préparation
+
+ 
+
+## 1) Schéma bloc et gains $k_d$, $k_0$
+
+ 
+
+PLL 4046 à retour unitaire, comparateur de phase 1 (OU exclusif), filtre passe-bas RC, VCO sans offset. En grandeurs pulsation :
+
+ 
+
+```
+
+                    ε = θe − θs
+
+  θe ──►(+)──────►┌────────┐ u_d ┌────────────┐ u0 ┌──────────┐ ωs   ┌─────┐ θs
+
+         ▲ (−)    │   kd   │────►│ 1/(1+RCp)  │───►│    k0    │────► │ 1/p │──┬──►
+
+         │        └────────┘     └────────────┘    └──────────┘      └─────┘  │
+
+         └────────────────────────────────────────────────────────────────────┘
+
+```
+
+ 
+
+- **Comparateur de phase 1** : $u_d = k_d\,(\theta_e - \theta_s)$
+
+- **Filtre passe-bas RC** : $F(p) = \dfrac{1}{1 + RCp}$
+
+- **VCO** : $\omega_s = k_0\,u_0$, donc $\theta_s = \dfrac{k_0\,u_0}{p}$ (le VCO se comporte en intégrateur de phase)
+
+ 
+
+**Gain du comparateur de phase 1 (XOR).** La valeur moyenne de la sortie varie linéairement de $0$ à $V_{DD}$ quand le déphasage passe de $0$ à $\pi$ :
+
+ 
+
+$$k_d = \frac{V_{DD}}{\pi} = \frac{5}{\pi} \approx 1{,}59\ \text{V/rad}$$
+
+ 
+
+**Gain du VCO sans offset.** À $u_0 = V_{DD}/2 = 2{,}5$ V, on veut $f_s = f_0 = 100$ kHz. Avec $\omega_s = k_0\,u_0$ :
+
+ 
+
+$$k_0 = \frac{2\pi f_0}{V_{DD}/2} = \frac{4\pi f_0}{V_{DD}} = \frac{4\pi \times 100\cdot10^{3}}{5} \approx 2{,}51\cdot10^{5}\ \text{rad/s/V} \quad(\text{soit } 40\ \text{kHz/V})$$
+
+ 
+
+**Produit des gains :**
+
+ 
+
+$$k_d\,k_0 = \frac{V_{DD}}{\pi}\cdot\frac{4\pi f_0}{V_{DD}} = 4 f_0 = 4\cdot10^{5}\ \text{s}^{-1}$$
+
+ 
+
+## 2) Fonction de transfert en boucle ouverte $H_0(p)$
+
+ 
+
+$$\boxed{H_0(p) = k_d \cdot F(p) \cdot \frac{k_0}{p} = \frac{k_d k_0}{p\,(1 + RCp)}}$$
+
+ 
+
+C'est un intégrateur pur suivi d'un passe-bas du 1ᵉʳ ordre : un système de classe 1 et d'ordre 2.
+
+ 
+
+### Bode asymptotique pour $R = 10\ \text{k}\Omega$, $C = 10\ \text{nF}$
+
+ 
+
+$RC = 10^{-4}$ s, donc $\omega_c = \dfrac{1}{RC} = 10^{4}$ rad/s ($f_c = \dfrac{1}{2\pi RC} \approx 1{,}59$ kHz). Avec $k_d k_0 = 4\cdot10^{5}$ :
+
+$$H_0(p) = \frac{4\cdot10^{5}}{p\,(1 + 10^{-4}\,p)}$$
+
+ | Zone | Module | Phase |
+| :--- | :--- | :---: |
+| $\omega < 10^{4}$ rad/s | $20\log\dfrac{k_dk_0}{\omega}$ : pente -20 dB/décade (112 dB à $\omega = 1$ rad/s, 32 dB à $\omega_c$) | -90° |
+| $\omega > 10^{4}$ rad/s | pente -40 dB/décade | -180° |
+| $\omega = \omega_c$ | | -135° |
+
+L'asymptote coupe l'axe 0 dB en $\omega = \sqrt{k_d k_0 / RC} \approx 6{,}3\cdot10^{4}$ rad/s ($\approx 10$ kHz).
+
+## 3) Fonction de transfert en boucle fermée $H(p)$
+
+ 
+
+$$H(p) = \frac{H_0(p)}{1 + H_0(p)} = \frac{k_dk_0}{p\,(1+RCp) + k_dk_0}$$
+
+ 
+
+$$\boxed{H(p) = \frac{1}{1 + \dfrac{1}{k_dk_0}\,p + \dfrac{RC}{k_dk_0}\,p^2}}$$
+
+ 
+
+Par identification avec la forme canonique $\dfrac{1}{1 + \dfrac{2m}{\omega_0}p + \dfrac{p^2}{\omega_0^2}}$ :
+
+ 
+
+$$\omega_0 = \sqrt{\frac{k_d k_0}{RC}} \qquad\qquad m = \frac{\omega_0}{2\,k_dk_0} = \frac{1}{2\sqrt{k_d k_0\,RC}} \qquad\qquad K = H(0) = 1$$
+
+ 
+
+(le gain statique vaut 1 : en régime verrouillé, $\theta_s = \theta_e$, donc $f_s = f_e$).
+
+ | | $C = 10$ nF ($RC = 10^{-4}$ s) | $C = 1$ nF ($RC = 10^{-5}$ s) |
+| :--- | :---: | :---: |
+| $f_c = 1/(2\pi RC)$ du filtre | 1,59 kHz | 15,9 kHz |
+| $\omega_0$ | $6{,}32\cdot10^{4}$ rad/s | $2{,}0\cdot10^{5}$ rad/s |
+| $f_0$ (fréquence propre) | 10,07 kHz | 31,8 kHz |
+| $m$ (amortissement) | 0,079 | 0,25 |
+| $K$ (gain statique) | 1 | 1 |
+
+Dans les deux cas $m < 0{,}707$ : le système est sous-amorti, donc oscillant en réponse indicielle et avec un pic de surtension en réponse fréquentielle. Plus $C$ est petit, plus $f_0$ est élevée et plus $m$ est grand.
+
+ 
+# Manipulation
+
+ 
+
+## 1) Caractéristique du VCO
+
+(photo schema1)
+
+Fréquence centrale mesurée pour $u_0 = V_{DD}/2 = 2{,}5$ V : $\boxed{f_0 = 156\ \text{kHz}}$
+
+| $u_0$ (V) | 1 | 1,5 | 2 | 2,5 | 3 | 3,5 | 4 | 5 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $f_s$ | 290 Hz | 41,3 kHz | 111 kHz | 156 kHz | 210 kHz | 255 kHz | 281 kHz | 320 kHz |
+
+![Diagramme de Bode de H0(p)](TP4_sinusoidale.jpeg)
+
+ 
+
+(photo signaux sinusoidales)
+
+ 
+
+- **Plage de fréquence du VCO** : de 290 Hz à 320 kHz.
+
+- **Gain du VCO** dans la partie linéaire : $k_0 = \dfrac{\Delta f}{\Delta u_0} = 79{,}9\ \text{kHz/V}$, soit $\approx 5{,}0\cdot10^{5}$ rad/s/V.
+
+ 
+
+## 2) Étude statique
+
+ 
+
+### 2-1 Plages de verrouillage et de capture
+
+ 
+
+| Repère | Fréquence | Signification |
+|:---:|:---:|:---:|
+| $f_1$ | 270 kHz | déverrouillage, limite supérieure de la plage de verrouillage |
+| $f_2$ | 176 kHz | capture, limite supérieure de la plage de capture |
+| $f_3$ | 17 kHz | déverrouillage, limite inférieure de la plage de verrouillage |
+| $f_4$ | 38 kHz | capture, limite inférieure de la plage de capture |
+ 
+
+Les plages se déduisent des relations :
+
+ 
+
+- plage de verrouillage : $\Delta f_L = f_1 - f_3 = 270 - 17 = 253$ kHz
+
+- plage de capture : $\Delta f_C = f_2 - f_4 = 176 - 38 = 138$ kHz
+
+ 
+
+## 3) Caractéristique du comparateur de phase
+
+ 
+
+### 3-1 Relevé de $u$ en fonction du déphasage
+
+(photo schema 2)
+
+Mesure notée en début de relevé : $\Phi = 78{,}6°$ et $Avg = 2{,}3$ (valeur moyenne).
+
+| $u$ (V) | 1,5 | 2 | 2,5 | 3 | 4 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| $\Delta\phi$ | 52° | 69° | 90° | 107° | 146° |
+
+### 3-2 Caractéristique $u = f(\Delta\phi)$ et gain $k_d$
+
+![Capture](TP4_capture.jpeg)
+
+À $90°$, $u = V_{DD}/2$ (verrouillage au centre de la plage).
+
+ 
+
+$$k_d = \frac{\Delta u}{\Delta\phi} = \frac{4 - 1{,}5}{146 - 52} \approx 0{,}027\ \text{V/°} \;(\approx 1{,}52\ \text{V/rad})$$
+
+ 
+
+$$k_{d,\,théorique} = \frac{V_{DD}}{\pi} \approx 1{,}59\ \text{V/rad} \;(\approx 0{,}028\ \text{V/°})$$
+
+ 
+
+Le gain mesuré est proche de la valeur théorique (écart d'environ 4 %).
+
+ 
+
+### 3-3 Tension $u(t)$ en sortie du comparateur de phase
+
+ 
+
+Conditions : $f_e = f_0 = 156$ kHz ; valeur moyenne $u = 2{,}45$ V.
+
+ 
+
+Forme d'onde : la sortie est le OU exclusif de IN et CPIN, c'est-à-dire un signal carré à rapport cyclique variable. Voir la courbe finale (capture à insérer).
+
+ 
+
+Rôle du filtre passe-bas et effet du choix de $f_c$ :
+
+ 
+
+- si $f_c$ est trop haute, le filtre laisse passer l'ondulation du comparateur (composante à haute fréquence) ;
+
+- si $f_c$ est trop basse, le coefficient d'amortissement $m$ devient trop petit (voir $m = \dfrac{1}{2\sqrt{k_dk_0RC}}$ en préparation), donc la boucle est instable.
+
+## 4) Comparateur de phase 2
+
+Réglages : offset $= 2{,}5\ \text{V}_{DC}$, $V_{DD} = 5$ V.
+
+Fréquence de coupure du filtre : 
+
+$f_c = \dfrac{1}{2\pi R_2 C}$. Calcul de $R_1$ en basse fréquence pour $m = 0{,}707$.
+### Fonction de transfert
+**En boucle ouverte :**
+$$H_0(p) = \frac{k_d k_0\,(1 + R_2Cp)}{p^2\,R_1 C}$$
+**En boucle fermée :** $H(p) = \dfrac{H_0(p)}{1 + H_0(p)}$
+
+**Gains :
+
+$$k_d = \frac{V_{DD}}{4\pi} = \frac{5}{4\pi} \approx 0{,}398\ \text{V/rad} \qquad k_0 \approx \frac{2\pi \cdot 2f_0}{V_{DD}} = \frac{4\pi \times 100\cdot10^{3}}{5} \approx 2{,}51\cdot10^{5}\ \text{rad/s/V}$$
+
+ 
+
+$$k_d \times k_0 = f_0 = 100\ \text{kHz}$$
+
+ 
+
+On a $f_c \ll f_0$ : $\approx 1$ kHz $\ll 100$ kHz.
+
+ 
+
+$$H(p) = \frac{k_dk_0(1 + R_2Cp)}{p^2R_1C + k_dk_0(1 + R_2Cp)} = \frac{1 + R_2Cp}{1 + R_2Cp + \dfrac{R_1C}{k_dk_0}\,p^2}$$
+
+ 
+
+On ne regarde que le dénominateur et on l'identifie à $1 + \dfrac{2m}{\omega_0}p + \dfrac{p^2}{\omega_0^2}$ :
+
+ 
+
+$$\omega_0^2 = \frac{k_dk_0}{R_1C} \qquad\text{et}\qquad \frac{2m}{\omega_0} = R_2C$$
+
+ 
+
+$$\omega_0 = \sqrt{\frac{k_dk_0}{R_1C}} = \frac{2m}{R_2C} \quad\Rightarrow\quad \frac{k_dk_0}{R_1C} = \frac{(2m)^2}{(R_2C)^2} \quad\Rightarrow\quad R_1 = \frac{k_dk_0\,R_2^2\,C}{4m^2} \approx 5\ \text{k}\Omega$$
+
+ 
+
+### Fréquences relevées
+
+| $f_1$ | $f_2$ | $f_3$ | $f_4$ |
+| :---: | :---: | :---: | :---: |
+| 307 kHz | 260 kHz | 16 kHz | 40 kHz |
 
 # TP 5 : Modulations d’amplitude et de fréquence
 

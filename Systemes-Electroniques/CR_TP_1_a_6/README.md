@@ -206,6 +206,10 @@ La surtension mesurée correspond à la surtension théorique.
 
 ## 3) Filtre passe-bande
 
+Montage
+
+![Montage](TP1_montage_FPB.jpeg)
+
 $$H(p) = \frac{-R C_1 p}{R^2 C_1 C_5 p^2 + 3 p R C_1 + 1}$$
 
 ### Déterminons $C_5$ lorsque $C_1 = C_2 = C = 100\text{ nF}$ et $R_3 = R_4 = R = 4,7\text{ k}\Omega$ :
@@ -750,7 +754,12 @@ $$
 
 ## Manipulation
 ### Partie 1 : Filtre passe bas de Tchébyscheff
+
 - Réponse en fréquence du filtre (gain et phase)
+
+Montage
+
+![Montage](TP2_montage_FPBas.jpeg)
 
 ### 1) Filtre passe-bas de Tchébychev
 

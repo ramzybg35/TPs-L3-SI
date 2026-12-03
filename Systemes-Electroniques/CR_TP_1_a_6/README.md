@@ -1,6 +1,6 @@
 # Comptes rendus TP 1 à 6
 
-Diallo Ibrahima et Nans
+Diallo Ibrahima et Nauweleaers Nans
 
 Comptes rendus des travaux pratiques de Systèmes Électroniques.
 
@@ -833,19 +833,13 @@ A 2000 Hz : $G=\frac{5.08}{5.2} = \boxed{0,9769}$
 
 4. [Points à vérifier](#points-à-vérifier)
 
- 
 
----
-
- 
 
 # Préparation
 
- 
 
 ## 1) Comparateur à hystérésis (Trigger)
 
- 
 
 ### a) Seuils de basculement
 
@@ -1100,16 +1094,11 @@ Caractéristique $V_s = f(V_e)$ du comparateur à hystérésis (ajout photo hyst
  
 
 | Grandeur | Valeur |
-
-|---|---|
-
-| $+V_{sat}$ | $13{,}6$ V |
-
-| $-V_{sat}$ | $-13{,}80$ V |
-
-| Seuil $V_A$ (basculement haut → bas) | $-8{,}6$ V |
-
-| Seuil $V_B$ (basculement bas → haut) | $7{,}4$ V |
+| :--- | :--- |
+| $+V_{sat}$ | $13{,}6\text{ V}$ |
+| $-V_{sat}$ | $-13{,}80\text{ V}$ |
+| Seuil $V_A$ (basculement haut $\to$ bas) | $-8{,}6\text{ V}$ |
+| Seuil $V_B$ (basculement bas $\to$ haut) | $7{,}4\text{ V}$ |
 
  
 
@@ -1152,13 +1141,9 @@ Les résultats sont similaires.
  
 
 | Grandeur | Valeur |
-
-|---|---|
-
-| $\pm V_{sat}$ | $\pm 14{,}6$ V |
-
-| Seuils de basculement | $-9{,}2$ V et $+9{,}2$ V |
-
+| :--- | :--- |
+| $\pm V_{sat}$ | $\pm 14{,}6\text{ V}$ |
+| Seuils de basculement | $-9{,}2\text{ V}$ et $+9{,}2\text{ V}$ |
  
 
 **2-2.** $R = 4{,}7\ \text{k}\Omega$, $C = 100\ \text{nF}$
